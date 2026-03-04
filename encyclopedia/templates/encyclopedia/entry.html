@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>{{ entry.title }}</h1>
+        <div class="entry-content">{{ content|safe }}</div>
+
+        <div class="entry-meta">
+    <span>Last edited: {{ entry.updated_at|date:"F j, Y, P" }}</span>
+    <div>
+        <a href="{% url 'encyclopedia:edit' entry.slug %}" class="btn">Edit</a>
+        <form action="{% url 'encyclopedia:delete' entry.slug %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this entry?');">Delete</button>
+        </form>
+        <a href="{% url 'encyclopedia:raw' entry.slug %}" class="btn btn-secondary">View raw Markdown</a>
+    </div>
+</div>
+    </div>
+{% endblock %}

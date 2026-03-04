@@ -1,0 +1,39 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}All Entries{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>All Entries</h1>
+        <p class="entry-count">{{ entries|length }} entr{{ entries|length|pluralize:"y,ies" }} total.</p>
+{% if entries %}
+    <ul class="entry-list">
+        {% for entry in entries %}
+            <li>
+                <a href="{% url 'encyclopedia:entry' entry.slug %}" class="entry-link">{{ entry.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="pagination">
+        <span class="step-links">
+            {% if entries.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ entries.previous_page_number }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ entries.number }} of {{ entries.paginator.num_pages }}.
+            </span>
+
+            {% if entries.has_next %}
+                <a href="?page={{ entries.next_page_number }}">next</a>
+                <a href="?page={{ entries.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+{% else %}
+    <p class="empty-message">No entries yet. <a href="{% url 'encyclopedia:create' %}">Create the first one!</a></p>
+{% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Wiki{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="container">
+        <aside class="sidebar" role="complementary" aria-label="Sidebar">
+            <div class="sidebar-header">
+                <img src="{% static 'images/logo.png' %}" alt="Wikipedia Logo" class="logo">
+                <h2>Wiki</h2>
+            </div>
+
+            <nav aria-label="Main navigation">
+                <a href="{% url 'encyclopedia:index' %}" class="nav-link">Home</a>
+                <a href="{% url 'encyclopedia:create' %}" class="nav-link">Create New Page</a>
+                <a href="{% url 'encyclopedia:random' %}" class="nav-link">Random Page</a>
+            </nav>
+
+            <hr>
+
+            <form action="{% url 'encyclopedia:search' %}" method="get" role="search" aria-label="Site search">
+                <label for="search-input" class="visually-hidden">Search</label>
+                <input type="text" name="q" id="search-input" placeholder="Search..." value="{{ query|default:'' }}" autocomplete="off">
+                <button class="search-button" type="submit">Search</button>
+                <div id="search-suggestions" class="suggestions-box"></div>
+            </form>
+
+            {% if recent %}
+                <hr>
+                <h3>Recently Edited</h3>
+                <ul class="recently-edited-list">
+                    {% for entry in recent %}
+                    <li><a href="{% url 'encyclopedia:entry' entry.slug %}">{{ entry.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block sidebar_extra %}{% endblock %}
+        </aside>
+
+        <main id="main-content" class="content" role="main">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer role="contentinfo">
+        <p>&copy; {% now "Y" %} Django Wiki. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

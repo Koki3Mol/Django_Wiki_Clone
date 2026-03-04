@@ -1,0 +1,37 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}Create New Entry{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Create Entry</h1>
+
+        <form method="post" class="entry-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Title:</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="error">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.content.id_for_label }}">Content:</label>
+                {{ form.content }}
+                {% if form.content.errors %}
+                    <div class="error">{{ form.content.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" id="preview-btn" class="btn btn-secondary">Preview</button>
+        </form>
+
+        <div id="preview-area" class="preview hidden">
+            <h2>Preview</h2>
+            <div class="preview-content"></div>
+        </div>
+    </div>
+{% endblock %}
