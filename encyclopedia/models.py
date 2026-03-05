@@ -3,7 +3,7 @@ from django.utils.text import slugify
 
 # Create your models here.
 class Entry(models.Model):
-    title = models.CharField(max_length=200, unique=True)
+    title = models.CharField(max_length=200, unique=False)
     content = models.TextField()
     slug = models.SlugField(max_length=200, unique=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

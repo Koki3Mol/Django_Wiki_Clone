@@ -456,6 +456,12 @@ a{
     border: 1px solid #b7e0b7;
 }
 
+.messages li.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
 .messages li.error {
     background: #fee;
     color: var(--error);

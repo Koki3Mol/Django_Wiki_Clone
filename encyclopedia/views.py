@@ -51,13 +51,16 @@ def create(request):
     if request.method == 'POST':
         form = EntryForm(request.POST)
         if form.is_valid():
+            if form.warnings:
+                for warning in form.warnings:
+                    messages.warning(request, warning)
             entry = form.save()
             messages.success(request, f'Entry "{entry.title}" created successfully.')
             return redirect('encyclopedia:entry', slug=entry.slug)
     else:
         initial_title = request.GET.get('title', '')
         form = EntryForm(initial={'title': initial_title})
-    return render(request, 'encyclopedia/create.html', {'form': form, 'recent': recent })
+    return render(request, 'encyclopedia/create.html', {'form': form, 'recent': recent})
 
 def edit(request, slug):
     entry = get_object_or_404(Entry, slug__iexact=slug)
@@ -65,6 +68,9 @@ def edit(request, slug):
     if request.method == 'POST':
         form = EntryForm(request.POST, instance=entry)
         if form.is_valid():
+            if form.warnings:
+                for warning in form.warnings:
+                    messages.warning(request, warning)
             form.save()
             messages.success(request, f'Entry "{entry.title}" updated successfully.')
             return redirect('encyclopedia:entry', slug=entry.slug)
