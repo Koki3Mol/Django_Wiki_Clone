@@ -11,7 +11,7 @@ from .utils import markdown_to_html
 
 def index(request):
     entries = Entry.objects.all().order_by('title')
-    paginator = Paginator(entries, 10)
+    paginator = Paginator(entries, 5)
     page_number = request.GET.get('page')
     entries = paginator.get_page(page_number)
     recent = Entry.objects.order_by('-updated_at')[:5]
